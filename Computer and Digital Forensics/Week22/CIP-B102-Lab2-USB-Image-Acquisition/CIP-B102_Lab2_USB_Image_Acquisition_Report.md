@@ -40,7 +40,8 @@ The USB was attached to the Kali VM and identified with `lsblk` by its size (14.
 lsblk -o NAME,SIZE,MODEL,VENDOR,FSTYPE,MOUNTPOINT
 ```
 
-![USB identified as /dev/sdb](screenshots/01_usb_identification.png)
+<img width="297" height="115" alt="01_usb_identification" src="https://github.com/user-attachments/assets/0597e7b8-f901-4f5c-8138-f0da6f557097" />
+
 
 *Figure 1: The USB is visible on the acquisition system as `sdb` (14.6G, partition `sdb1`, vfat).*
 
@@ -58,7 +59,8 @@ sudo umount /mnt/usb
 sudo blockdev --setro /dev/sdb
 ```
 
-![Evidence creation](screenshots/02_evidence_creation.png)
+<img width="1700" height="335" alt="02_evidence_creation" src="https://github.com/user-attachments/assets/a4bc6056-3147-402f-b725-16b627ed5905" />
+
 
 *Figure 2: Evidence folder and file created. The file is 155 bytes and its contents are shown.*
 
@@ -77,7 +79,8 @@ sha256sum $IMG
 sudo blockdev --getsize64 /dev/sdb; stat -c %s $IMG
 ```
 
-![Acquisition and hashes](screenshots/03_acquisition_and_hashes.png)
+<img width="1700" height="415" alt="03_acquisition_and_hashes" src="https://github.com/user-attachments/assets/fc368ff4-0462-4dc7-9b40-11392e332ea0" />
+
 
 *Figure 3: `dd` acquisition output with the source and image hashes and sizes.*
 
@@ -117,7 +120,7 @@ cat /mnt/evidence/CIP-B102-Lab4-Evidence/emmanuel_ushie.txt
 sudo umount /mnt/evidence && sudo losetup -d $LOOP
 ```
 
-![Validation](screenshots/04_validation.png)
+<img width="500" height="168" alt="04_validation" src="https://github.com/user-attachments/assets/ffeec07b-8333-4333-ac6d-bf9c12a8afcb" />
 
 *Figure 4: `emmanuel_ushie.txt` read from inside the acquired image.*
 
